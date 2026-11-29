@@ -1,0 +1,169 @@
+---
+import Base from '../../layouts/Base.astro';
+import { records, recordList } from '../../lib/data.js';
+
+export function getStaticPaths() {
+  return recordList.filter((r) => r.img).map((r) => ({ params: { key: r.key } }));
+}
+
+const r = records[Astro.params.key];
+const src = r.full ? `/zdroje/${r.key}.jpg` : `/img/${r.key}.jpg`;
+---
+
+<Base title={`Prohlížeč: ${r.title}`} wide>
+  <p class="crumbs"><a href={`/zdroj/${r.key}/`}>Zpět na zápis</a> · <span class="kind">{r.kindName}</span></p>
+  <h1>{r.title}</h1>
+  <p class="lead">{r.summary}</p>
+
+  <div class="scan-tools" role="group" aria-label="Ovládání přiblížení">
+    <button type="button" data-scan-action="out" aria-label="Oddálit">−</button>
+    <button type="button" data-scan-action="in" aria-label="Přiblížit">+</button>
+    <button type="button" data-scan-zoom="fit">Celá šířka</button>
+    <button type="button" data-scan-zoom="1">100 %</button>
+    <button type="button" data-scan-zoom="2">200 %</button>
+    <button type="button" data-scan-zoom="3">300 %</button>
+    <a href={src} target="_blank" rel="noopener">Otevřít obrázek</a>
+    <span id="scan-status" class="small muted" aria-live="polite">Načítám obrázek…</span>
+  </div>
+
+  <div id="scan-stage" class="scan-stage" tabindex="0" aria-label="Posuvný obrázek matričního zápisu">
+    <img id="scan-image" class="scan-image" src={src} alt={`Matriční zápis: ${r.title}`} draggable="false" />
+  </div>
+
+  <p class="small muted">Použijte tlačítka + a − nebo klávesy. Při větším přiblížení lze obrázek posouvat tažením myší, posuvníky nebo touchpadem.</p>
+</Base>
+
+<style>
+  .scan-tools {
+    position: sticky;
+    top: 4.2rem;
+    z-index: 10;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+    margin: 1rem 0;
+    padding: 0.55rem 0.65rem;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.96);
+    box-shadow: 0 2px 8px rgba(59, 46, 34, 0.08);
+  }
+  .scan-tools button,
+  .scan-tools a {
+    font: inherit;
+    font-size: 0.88rem;
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: #fff;
+    padding: 0.25rem 0.65rem;
+    cursor: pointer;
+    text-decoration: none;
+  }
+  .scan-tools button:hover,
+  .scan-tools a:hover { border-color: var(--accent); color: var(--accent); }
+  .scan-tools button[aria-pressed='true'] { background: #3b2e22; border-color: #3b2e22; color: #fff; }
+  #scan-status { margin-left: auto; white-space: nowrap; }
+  .scan-stage {
+    max-height: calc(100vh - 17rem);
+    min-height: 320px;
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: 0.75rem;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: #eae4da;
+    cursor: grab;
+  }
+  .scan-stage:active { cursor: grabbing; }
+  .scan-image { display: block; width: 100%; max-width: none; height: auto; margin: 0 auto; user-select: none; }
+  @media (max-width: 760px) {
+    .scan-tools { top: 3.6rem; }
+    #scan-status { width: 100%; margin-left: 0; }
+    .scan-stage { max-height: calc(100vh - 21rem); min-height: 240px; }
+  }
+</style>
+
+<script>
+  const stage = document.querySelector<HTMLElement>('#scan-stage');
+  const img = document.querySelector<HTMLImageElement>('#scan-image');
+  const status = document.querySelector<HTMLElement>('#scan-status');
+  const zoomButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-scan-zoom]'));
+  let scale = 1;
+  let mode: 'fit' | 'fixed' = 'fixed';
+
+  const render = () => {
+    if (!img.naturalWidth) return;
+    img.style.width = `${Math.round(img.naturalWidth * scale)}px`;
+    if (status) status.textContent = `${Math.round(scale * 100)} % · ${img.naturalWidth} × ${img.naturalHeight} px`;
+    for (const button of zoomButtons) {
+      const value = button.dataset.scanZoom;
+      const active = (value === 'fit' && mode === 'fit') || (value !== 'fit' && mode === 'fixed' && Math.abs(Number(value) - scale) < 0.001);
+      button.setAttribute('aria-pressed', String(active));
+    }
+  };
+
+  const fit = () => {
+    if (!img.naturalWidth || !stage) return;
+    mode = 'fit';
+    const style = getComputedStyle(stage);
+    const available = stage.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+    scale = Math.min(1, available / img.naturalWidth);
+    render();
+  };
+
+  const zoom = (next: number) => {
+    if (!img.naturalWidth) return;
+    mode = 'fixed';
+    scale = Math.max(0.1, Math.min(8, next));
+    render();
+  };
+
+  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-scan-action]')) {
+    button.addEventListener('click', () => zoom(scale * (button.dataset.scanAction === 'in' ? 1.25 : 0.8)));
+  }
+  for (const button of zoomButtons) {
+    button.addEventListener('click', () => {
+      const value = button.dataset.scanZoom;
+      if (value === 'fit') fit();
+      else if (value) zoom(Number(value));
+    });
+  }
+
+  img?.addEventListener('load', () => zoom(1));
+  if (img?.complete && img.naturalWidth) zoom(1);
+  window.addEventListener('resize', () => { if (mode === 'fit') fit(); });
+  stage?.addEventListener('keydown', (event) => {
+    if (event.key === '+' || event.key === '=') { event.preventDefault(); zoom(scale * 1.25); }
+    if (event.key === '-') { event.preventDefault(); zoom(scale * 0.8); }
+    if (event.key === '0') { event.preventDefault(); fit(); }
+  });
+
+  let dragging = false;
+  let startX = 0;
+  let startY = 0;
+  let startLeft = 0;
+  let startTop = 0;
+  stage?.addEventListener('pointerdown', (event) => {
+    if (event.pointerType !== 'mouse' || event.button !== 0 || !stage) return;
+    dragging = true;
+    startX = event.clientX;
+    startY = event.clientY;
+    startLeft = stage.scrollLeft;
+    startTop = stage.scrollTop;
+    stage.setPointerCapture(event.pointerId);
+  });
+  stage?.addEventListener('pointermove', (event) => {
+    if (!dragging || !stage) return;
+    stage.scrollLeft = startLeft - (event.clientX - startX);
+    stage.scrollTop = startTop - (event.clientY - startY);
+  });
+  const stopDrag = (event: PointerEvent) => {
+    if (!dragging || !stage) return;
+    dragging = false;
+    if (stage.hasPointerCapture(event.pointerId)) stage.releasePointerCapture(event.pointerId);
+  };
+  stage?.addEventListener('pointerup', stopDrag);
+  stage?.addEventListener('pointercancel', stopDrag);
+</script>

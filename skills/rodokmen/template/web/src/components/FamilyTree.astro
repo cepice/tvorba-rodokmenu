@@ -1,0 +1,57 @@
+---
+// Rodinný strom: generace shora dolů – pradědečkové, prarodiče, rodiče, osoba + sourozenci, potomci.
+// Každá osoba = buňka s odkazem na kartu; sourozenci (side) = samostatné buňky vedle, klik vedou
+// na kartu příslušného předka k sekci „Příbuzní mimo přímou linii“ (#prybuzni).
+import { byK, href } from '../lib/data.js';
+const { k } = Astro.props;
+const root = byK[k];
+const gen = (kk) => (byK[kk] ? [byK[2 * kk], byK[2 * kk + 1]].filter(Boolean) : []);
+const parents = gen(k);
+const grandparents = parents.flatMap((p) => gen(p.k));
+const greats = grandparents.flatMap((p) => gen(p.k));
+const clean = (nm) => nm.replace(/\s*\(.*?\)\s*/g, ' ').trim();
+const all = Object.values(byK);
+const children = root && root.children ? root.children.map((slug) => all.find((p) => p.slug === slug)).filter(Boolean) : [];
+const tiers = [
+  { title: 'Pradědečkové a prababičky', list: greats },
+  { title: 'Prarodiče', list: grandparents },
+  { title: 'Rodiče a jejich sourozenci', list: parents },
+  { title: 'Osoba a sourozenci', list: root ? [root] : [] },
+].filter((t) => t.list.length > 0);
+---
+<div class="ftree">
+  {tiers.map((t) => (
+    <section>
+      <h3>{t.title}</h3>
+      <div class="trow">
+        {t.list.map((p) => (
+          <div class="tnode">
+            <a class={`tbox ${p.k === k ? 'tself' : ''}`} href={href.person(p.slug)}>
+              {p.name}<span class="y">{p.years || ''}</span>
+              {p.side && p.side.length > 0 && <span class="tmark">↔ {p.side.length} souroz. na kartě</span>}
+            </a>
+            {p.side && p.side.length > 0 && (
+              <div class="tsides">
+                {p.side.map((s) => (
+                  <a class="tbox tside" href={href.person(p.slug) + '#prybuzni'} title={`Příbuzný osoby ${p.name}: ${s.name}`}>
+                    {clean(s.name)}<span class="y">{s.text.length > 110 ? 'detail na kartě →' : s.text}</span>
+                  </a>
+                ))}
+              </div>
+            )}
+          </div>
+        ))}
+      </div>
+    </section>
+  ))}
+  {children.length > 0 && (
+    <section>
+      <h3>Potomci</h3>
+      <div class="trow">
+        {children.map((c) => (
+          <a class="tbox" href={href.person(c.slug)}>{c.name}<span class="y">{c.years || ''}</span></a>
+        ))}
+      </div>
+    </section>
+  )}
+</div>

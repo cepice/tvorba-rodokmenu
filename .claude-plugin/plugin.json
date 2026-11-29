@@ -1,0 +1,9 @@
+{
+  "name": "rodokmen",
+  "version": "1.0.0",
+  "description": "Tvorba Rodokmenu – rozšířený průvodce výzkumem v matrikách a tvorbou soukromého rodinného webu.",
+  "author": {
+    "name": "Jindřich Šaršon (originál); cepice (rozšíření)"
+  },
+  "license": "MIT"
+}

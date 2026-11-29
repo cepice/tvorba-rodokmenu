@@ -1,0 +1,46 @@
+---
+import Base from '../layouts/Base.astro';
+import PersonLink from '../components/PersonLink.astro';
+import { people, lineByK, genName, statusClass, stats } from '../lib/data.js';
+const list = Object.values(people).sort((a, b) => a.k - b.k);
+const gens = [...new Set(list.map((p) => p.gen))];
+const dec = (n) => n == null ? '—' : Number(n).toFixed(1).replace('.', ',');
+const mostWeekday = [...(stats.birthWeekdays || [])].sort((a, b) => b.count - a.count)[0];
+---
+<Base title="Předci" wide>
+  <h1>Všichni předci</h1>
+  <p class="lead">Po generacích, v pořadí podle Kekulého čísla (otec má číslo 2n, matka 2n + 1). U každé generace vidíte, kolik předků z možného počtu už známe – ty ostatní teprve hledáme. Podívejte se, <a href="/hledame/">co ještě hledáme</a>, třeba víte víc.</p>
+
+  <div class="stats-cards">
+    <div class="card"><strong>{dec(stats.averageLifespan)} roku</strong><span>Průměrné dožití</span><small>z {stats.lifespanSample} osob s přesnými daty</small></div>
+    <div class="card"><strong>{dec(stats.averageChildren)} dítěte</strong><span>Průměrný počet známých dětí</span><small>z {stats.childrenSample} osob</small></div>
+    {stats.youngestMother && <div class="card"><strong>{stats.youngestMother.age} let</strong><span>Nejmladší matka</span><small>{stats.youngestMother.parent} – dítě: {stats.youngestMother.child}</small></div>}
+    {stats.familyYoungestMother && <div class="card"><strong>{stats.familyYoungestMother.age}</strong><span>Nejmladší matka – rodinný údaj</span><small>{stats.familyYoungestMother.parent} – dítě: {stats.familyYoungestMother.child}</small></div>}
+    {stats.youngestFather && <div class="card"><strong>{stats.youngestFather.age} let</strong><span>Nejmladší otec</span><small>{stats.youngestFather.parent} – dítě: {stats.youngestFather.child}</small></div>}
+    <div class="card"><strong>{stats.onlyChildren.yes} z {stats.onlyChildren.known}</strong><span>Jedináčci</span><small>z osob se známým počtem sourozenců</small></div>
+    {mostWeekday && <div class="card"><strong>{mostWeekday.name}</strong><span>Nejčastější den narození</span><small>{mostWeekday.count} z {stats.birthWeekdaySample} přesných dat</small></div>}
+  </div>
+  <p class="small muted">Dny narození: {(stats.birthWeekdays || []).map((w) => `${w.name} ${w.count}`).join(' · ')}. Narození i úmrtí ve stejný den týdne: {stats.sameWeekdayBirthDeath} osob; narození na vybraný svátek: {stats.holidayBirths}.</p>
+  <p class="small muted">Průměry a dny v týdnu vycházejí jen z přesných, ne nejistých dat. Počet dětí a sourozenců znamená počet známých; žijícím členům rodiny zůstávají přesné údaje skryté. Rodinný údaj o věku 15–16 let je uveden zvlášť a do přesného průměru nevstupuje.</p>
+
+  {gens.map((g) => (
+    <>
+      <h2>{genName(g)} <span class="muted small">({list.filter((p) => p.gen === g).length} z {2 ** g})</span></h2>
+      <div class="table-box"><table>
+        <thead><tr><th>#</th><th>Jméno</th><th>Vztah</th><th>Rod</th><th>Stav</th><th>Zajímavosti</th></tr></thead>
+        <tbody>
+          {list.filter((p) => p.gen === g).map((p) => (
+            <tr>
+              <td class="small muted">{p.k}</td>
+              <td><PersonLink slug={p.slug} /></td>
+              <td class="small">{p.rel}</td>
+              <td class="small">{p.line && lineByK[p.line] && <><span class="dot" style={`display:inline-block;width:.6rem;height:.6rem;border-radius:50%;background:${lineByK[p.line].color};margin-right:.3rem`}></span>{lineByK[p.line].name}</>}</td>
+              <td><span class={`chip ${statusClass(p.st)}`}>{p.status}</span></td>
+              <td class="interest"><ul class="interest-list">{p.interesting.map((item) => <li>{item}</li>)}</ul></td>
+            </tr>
+          ))}
+        </tbody>
+      </table></div>
+    </>
+  ))}
+</Base>
