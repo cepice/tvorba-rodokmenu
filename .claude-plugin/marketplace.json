@@ -1,14 +1,14 @@
 {
-  "name": "rodokmen-skill",
-  "description": "Skill pro Claude Code: rodokmen z českých matrik a rodinný web.",
+  "name": "tvorba-rodokmenu",
+  "description": "Tvorba Rodokmenu – rozšířený skill pro výzkum v matrikách a rodinný web.",
   "owner": {
-    "name": "Jindřich Šaršon"
+    "name": "cepice"
   },
   "plugins": [
     {
       "name": "rodokmen",
       "source": "./",
-      "description": "Rodokmen z českých matrik a rodinný web – průvodce pro začátečníky (česky)."
+      "description": "Tvorba Rodokmenu – rozšířený průvodce pro začátečníky (česky)."
     }
   ]
 }
