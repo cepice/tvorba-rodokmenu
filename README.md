@@ -4,7 +4,13 @@
 
 Skill vede člověka od rodinných vzpomínek a dokumentů přes digitalizované matriky až po ověřený rodokmen a soukromý rodinný web. Obsahuje vějíř předků, rodinný strom „motýlek“, mapu, příběhy rodu, výřezy zápisů, přepisy a překlady.
 
-**Aktuální verze: 1.0.0 (vydána 30. 11. 2026).**
+**Aktuální verze: 1.1.0 (vydána 1. 12. 2026).**
+
+## Rychlý start pro začátečníky
+
+Dvakrát klikni na **`START-Tvorba-Rodokmenu.bat`**. Průvodce založí projekt, otevře složku `dokumenty`, nabídne sepsání vzpomínek a spustí OpenCode s připraveným zadáním.
+
+Podrobný postup je v [`starter/NAVOD.md`](starter/NAVOD.md). Co lze nahrát: fotky, PDF, Word, text, GEDCOM a zálohy MyHeritage. První strom se uloží jako `pracovni/vstupni_strom.ged` a před hledáním v matrikách se na něj program zeptá na schválení.
 
 ## Původ a licence
 

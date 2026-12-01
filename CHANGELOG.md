@@ -6,6 +6,17 @@ dá v repozitáři **Watch → Custom → Releases**.
 
 Projekt založený starší verzí skillu sám nabídne aktualizovat (pozná to podle souboru `VERZE`).
 
+## 1.1.0 – 1. 12. 2026
+
+Přidán startovací průvodce pro začátečníky.
+
+**Nové**
+- `START-Tvorba-Rodokmenu.bat` – dvojklikem založí projekt, otevře složku dokumentů a spustí OpenCode.
+- `starter/start.ps1` – kontrola Pythonu, založení projektu, volba složky, nabídka sepsání vzpomínek a spuštění agenta.
+- `starter/START_PROMPT.md` – jasné zadání: přečíst dokumenty, sestavit vstupní strom, vytvořit `pracovni/vstupni_strom.ged`, vyžádat schválení a teprve potom hledat.
+- `starter/NAVOD.md` – lidský návod, co nahrát a co se bude dít.
+- Šablona nového projektu nově obsahuje `dokumenty/00_JAK_Nahrat.txt` s vysvětlením formátů a GEDCOM.
+
 ## 1.0.0 – 30. 11. 2026
 
 První verze obecného rozšířeného skillu **Tvorba Rodokmenu**. Vychází z rodokmen-skill 0.11.1
