@@ -212,6 +212,8 @@ Výchozí je **Cloudflare** (zdarma, bez limitu nasazení): `npx -y wrangler@4 l
 ## Rozšířený režim OpenCode a lepší čitelnost webu
 - Pokud skill běží v **OpenCode**, použij `reference/opencode.md`: práce s `browse`, vision subagenty, jejich limity a ověřování čtení.
 - Konkrétní techniky pro **MZA** a **FamilySearch** jsou v `reference/mza-familysearch.md`.
+- **Záloha** textových dat i surových skenů a denní automatika: `reference/zaloha.md` (`tools/zaloha_skeny.py`, `tools/trid_skeny.py`).
+- Pracuje-li na projektu **druhý AI agent**, veď ho v režimu návrhů: `reference/navrhy.md` (co smí, formát návrhu, schválení).
 - Web umožňuje přepínat vějíř a rodinný strom „motýlek“, měnit střed grafu a otevírat výřezy v prohlížeči s zoomem a posouváním.
 - Veřejné životopisy piš do `data/bio.json`; statistiky a doplňující počty do `data/statistiky.json`. Žijící označ `living=True` nebo poznámkou obsahující „žijící“.
 
@@ -268,3 +270,4 @@ a `zdroje/` (výřezy pro web / plné rozlišení), `dokumenty/` (originály od 
 | `kontrola.py` | kontrola dat; hlásí i citlivé údaje na webu a kdy psát příběh |
 | `slusne.py` | brzda proti zablokování archivem (`stav`, `zastav`, `odblokuj`) |
 | `export_web.py`, `fan_chart.py`, `strom.py` | data → web; vějíř pro libovolnou osobu i rodinný strom „motýlek“ |
+| `zaloha_skeny.py`, `trid_skeny.py` | záloha surových skenů do samostatného repa; třídění nových souborů podle svazku (`reference/zaloha.md`) |

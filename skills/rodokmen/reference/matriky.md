@@ -201,6 +201,39 @@ vsi a sňatek byl v oddílu městyse; ves měla oddíl až na snímcích 380–4
 - Nevěsta mívala 18–28, ženich 22–32; děti po 1,5–3 letech.
 - „Vdovec“ u ženicha = hledej první manželství a děti z něj.
 
+## Čtení z prohlížeče archivu – jak dostat plné rozlišení
+Archivní prohlížeče (Acta Publica, ARON, SOA) kreslí sken přes OpenSeadragon v dlaždicích. Kvalita výřezu pak
+nezávisí na skenu, ale na tom, jak velké je okno prohlížeče:
+
+- **Screenshot malého okna nestačí.** Při okně 800×600 vykreslí prohlížeč stránku jako 938×259 px – na kurentu
+  beznadějné. Zvětši okno (u OpenSeadragonu stačí 7000×5000) a teprve pak vykreslí sken v plném rozlišení
+  (např. 6968×4662). Teprve z takového obrazu jde krájet výřezy.
+- **Nativní jp2 je nejlepší.** Když to jde, čti dlaždice nebo originál (adresa končí na .dzi), ne screenshot.
+  U bledých knih je to rozdíl mezi čtením a hádáním: screenshot jemné tahy zmenší a rozostří, čtení se rozpadá
+  a model začne domýšlet. Reálná zkušenost: z nativního jp2 vyšla úplně jiná jména než z téhož místa na screenshotu.
+- **Řádky tabulky vymezuj výpočtem, ne odhadem.** Vodorovné linky najdeš z inkoustového profilu (podíl tmavých
+  pixelů po řádcích); mezi dvěma linkami je jeden zápis. Odhad „horní/dolní polovina“ vede na prázdné pásy
+  a výřezy mimo tabulku – a pak se „nedá přečíst“ něco, co na výřezu vůbec není.
+- **Ověř, že výřez obsahuje text** (podíl inkoustu, např. přes 5 %). Prázdný pás znamená špatné souřadnice,
+  ne nečitelný text.
+- Pozor: **dva výřezy téhož snímku se mohou lišit** (jiné okno = jiné orámování). Když se „stejné“ výřezy
+  neshodují, není to důkaz o předkovi, ale o postupu.
+
+## Kdy je čtení důkaz a kdy ne
+- **Jedno čtení není důkaz**, ani když zní sebejistě. U vybledlých knih nech zápis přečíst dvakrát nebo třikrát
+  z různých výřezů a porovnej. Shoda = dobrý základ; rozchod (Jakub/Václav/Mathias, půlláník/domkář) = zápis se
+  nečte a do dat nepatří.
+- **Model doplňuje, co čeká.** Když do zadání napíšeš „hledám Čecha Jakuba“, model ho najde i ve špatném zápisu.
+  Do zadání piš, co je v prameni (sloupce, rozsah let, obec), a hledané jméno uveď až jako kontrolu na konci –
+  nebo vůbec.
+- **Ostrost nedohoníš filtrem.** Zvýšení kontrastu ani adaptivní binarizace (Sauvola) rozpadlé tahy nevrátí,
+  jen je zviditelní jako skvrny. Když je předloha měkká, pomůže jen lepší předloha (nativní jp2, jiný snímek,
+  jiná kniha).
+- **Mikrofilmové rejstříky** (černobílé, zrno, písmo kolem 35 px) bývají nečitelné i při zvětšení. Neber je jako
+  zkratku – jdi do knihy.
+- Číslo snímku není číslo strany a **pořadí snímků nemusí odpovídat pořadí stran**. Když zápis „není“, ověř, že
+  opravdu čteš tu stránku (rok v záhlaví, číslo strany), a ne jen jiný snímek s podobným číslem.
+
 ## Stavy údajů v datech
 | stav | kdy |
 |---|---|

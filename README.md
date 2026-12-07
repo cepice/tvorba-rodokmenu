@@ -4,7 +4,7 @@
 
 Skill vede člověka od rodinných vzpomínek a dokumentů přes digitalizované matriky až po ověřený rodokmen a soukromý rodinný web. Obsahuje vějíř předků, rodinný strom „motýlek“, mapu, příběhy rodu, výřezy zápisů, přepisy a překlady.
 
-**Aktuální verze: 1.1.0 (vydána 1. 12. 2026).**
+**Aktuální verze: 1.2.0 (vydána 8. 12. 2026).**
 
 ## Rychlý start pro začátečníky
 
@@ -34,6 +34,10 @@ Tento repozitář je nezávislé rozšíření. Původní autora a licenci zacho
 - **Lepší karty osob:** sekce Narození / Manželství / Úmrtí, boční příbuzní, rodinný strom a vějíř.
 - **Kontrola kvality:** validace statistik, audit vazeb, duplicit a Kekulého číslování.
 - **Automatická ochrana žijících:** stačí `living=True` nebo poznámka obsahující „žijící“.
+- **Statistiky dožití:** průměr, medián, muži/ženy a nejdelší i nejkratší život.
+- **Čtení z prohlížeče:** nativní jp2 místo screenshotu a pravidla, kdy je čtení důkaz.
+- **Záloha projektu a skenů:** samostatný rep pro velké skeny, dávkování, rotace a denní automatika.
+- **Režim návrhů pro druhého agenta:** číslované návrhy se stavem, jistotou a rozpory; data se mění jen po schválení.
 
 Cloudflare nasazení, zaheslování webu a detekce Cloudflare challenge jsou součástí původního skillu a zůstávají dostupné.
 

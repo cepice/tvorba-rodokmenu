@@ -10,7 +10,7 @@ Spouští se z web/ příkazem `npm run data` (nebo přímo `python3 -I tools/ex
 """
 import hashlib, html, json, os, re, shutil, subprocess, sys, unicodedata
 from datetime import date
-from statistics import mean
+from statistics import mean, median
 if sys.argv[1:2] in (["-h"], ["--help"]):   # nápověda místo pádu
     sys.exit(__doc__.strip())
 for _s in (sys.stdout, sys.stderr):   # UTF-8 výstup i na Windows bez -X utf8 (cp1250 neumí třeba „→“)
@@ -276,8 +276,38 @@ def person_interesting(k, person, P, dates, stat_cfg, SIDE, by_slug):
     return list(dict.fromkeys(out))
 
 
+def lifespan_stats(life_rows):
+    """Souhrn dožití: průměr, medián, krajní hodnoty a rozdělení podle pohlaví.
+    life_rows = [(k, jméno, datum narození, věk v dokončených letech), …]
+    Pohlaví se bere z Kekulého čísla: sudá jsou otcové, lichá matky.
+    """
+    if not life_rows:
+        return dict(average=None, median=None, sample=0, youngest=None, oldest=None, bySex=[])
+    def souhrn(radky):
+        veky = sorted(r[3] for r in radky)
+        return dict(average=round(mean(veky), 1), median=round(median(veky), 1),
+                    sample=len(veky), min=veky[0], max=veky[-1])
+    vse = souhrn(life_rows)
+    podle_pohlavi = []
+    for znak, popis in (("M", "Muži"), ("F", "Ženy")):
+        vyber = [r for r in life_rows if ("F" if r[0] % 2 else "M") == znak]
+        if vyber:
+            s = souhrn(vyber)
+            s["label"] = popis
+            s["sex"] = znak
+            podle_pohlavi.append(s)
+    nejstarsi = max(life_rows, key=lambda r: (r[3], r[2]))
+    nejmladsi = min(life_rows, key=lambda r: (r[3], r[2]))
+    return dict(
+        average=vse["average"], median=vse["median"], sample=vse["sample"],
+        youngest=dict(name=nejmladsi[1], age=nejmladsi[3]),
+        oldest=dict(name=nejstarsi[1], age=nejstarsi[3]),
+        bySex=podle_pohlavi,
+    )
+
+
 def interesting_stats(people, P, dates, stat_cfg, SIDE):
-    life, kids, mothers, fathers = [], [], [], []
+    life, life_rows, kids, mothers, fathers = [], [], [], [], []
     only_known = only_yes = 0
     weekdays = {w: 0 for w in WEEKDAYS}
     same_weekday = holiday_births = 0
@@ -289,7 +319,10 @@ def interesting_stats(people, P, dates, stat_cfg, SIDE):
         di = dates.get(k, {})
         b, d = di.get("birth"), di.get("death")
         if b and d:
-            life.append(completed_years(b, d))
+            vek = completed_years(b, d)
+            if 0 <= vek <= 110:
+                life.append(vek)
+                life_rows.append((k, p["name"], b, vek))
             if b.weekday() == d.weekday():
                 same_weekday += 1
         if b:
@@ -320,6 +353,7 @@ def interesting_stats(people, P, dates, stat_cfg, SIDE):
     youngest_father = min(fathers, key=lambda x: x["age"]) if fathers else None
     return dict(
         averageLifespan=round(mean(life), 1) if life else None, lifespanSample=len(life),
+        lifespan=lifespan_stats(life_rows),
         averageChildren=round(mean(kids), 1) if kids else None, childrenSample=len(kids),
         youngestMother=youngest_mother, youngestFather=youngest_father,
         familyYoungestMother=(stat_cfg.get("_summary") or {}).get("family_youngest_mother"),

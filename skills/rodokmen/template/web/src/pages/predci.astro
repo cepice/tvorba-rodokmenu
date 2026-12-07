@@ -9,10 +9,15 @@ const mostWeekday = [...(stats.birthWeekdays || [])].sort((a, b) => b.count - a.
 ---
 <Base title="Předci" wide>
   <h1>Všichni předci</h1>
-  <p class="lead">Po generacích, v pořadí podle Kekulého čísla (otec má číslo 2n, matka 2n + 1). U každé generace vidíte, kolik předků z možného počtu už známe – ty ostatní teprve hledáme. Podívejte se, <a href="/hledame/">co ještě hledáme</a>, třeba víte víc.</p>
+  <p class="lead">Předci jsou seřazeni po generacích podle Kekulého číslování: otec má vždy sudé číslo (2n), matka liché (2n + 1). U každé generace je vidět, kolik předků z možného počtu už známe – zbytek teprve hledáme. Mrkněte na stránku <a href="/hledame/">co ještě hledáme</a>, třeba budete vědět víc.</p>
 
   <div class="stats-cards">
-    <div class="card"><strong>{dec(stats.averageLifespan)} roku</strong><span>Průměrné dožití</span><small>z {stats.lifespanSample} osob s přesnými daty</small></div>
+    {stats.lifespan?.average != null && <div class="card"><strong>{dec(stats.lifespan.average)} let</strong><span>Průměrné dožití</span><small>medián {dec(stats.lifespan.median)} let · {stats.lifespan.sample} osob s přesnými daty</small></div>}
+    {(stats.lifespan?.bySex ?? []).map((s) => (
+      <div class="card"><strong>{dec(s.average)} let</strong><span>Průměrné dožití – {s.label.toLowerCase()}</span><small>medián {dec(s.median)} let · rozptyl {s.min}–{s.max} let · {s.sample} osob</small></div>
+    ))}
+    {stats.lifespan?.oldest && <div class="card"><strong>{stats.lifespan.oldest.age} let</strong><span>Nejdelší život</span><small>{stats.lifespan.oldest.name}</small></div>}
+    {stats.lifespan?.youngest && <div class="card"><strong>{stats.lifespan.youngest.age} let</strong><span>Nejkratší život</span><small>{stats.lifespan.youngest.name}</small></div>}
     <div class="card"><strong>{dec(stats.averageChildren)} dítěte</strong><span>Průměrný počet známých dětí</span><small>z {stats.childrenSample} osob</small></div>
     {stats.youngestMother && <div class="card"><strong>{stats.youngestMother.age} let</strong><span>Nejmladší matka</span><small>{stats.youngestMother.parent} – dítě: {stats.youngestMother.child}</small></div>}
     {stats.familyYoungestMother && <div class="card"><strong>{stats.familyYoungestMother.age}</strong><span>Nejmladší matka – rodinný údaj</span><small>{stats.familyYoungestMother.parent} – dítě: {stats.familyYoungestMother.child}</small></div>}
@@ -21,7 +26,7 @@ const mostWeekday = [...(stats.birthWeekdays || [])].sort((a, b) => b.count - a.
     {mostWeekday && <div class="card"><strong>{mostWeekday.name}</strong><span>Nejčastější den narození</span><small>{mostWeekday.count} z {stats.birthWeekdaySample} přesných dat</small></div>}
   </div>
   <p class="small muted">Dny narození: {(stats.birthWeekdays || []).map((w) => `${w.name} ${w.count}`).join(' · ')}. Narození i úmrtí ve stejný den týdne: {stats.sameWeekdayBirthDeath} osob; narození na vybraný svátek: {stats.holidayBirths}.</p>
-  <p class="small muted">Průměry a dny v týdnu vycházejí jen z přesných, ne nejistých dat. Počet dětí a sourozenců znamená počet známých; žijícím členům rodiny zůstávají přesné údaje skryté. Rodinný údaj o věku 15–16 let je uveden zvlášť a do přesného průměru nevstupuje.</p>
+  <p class="small muted">Dožití se počítá v dokončených letech jen u osob, u kterých známe přesné datum narození i úmrtí – proto je vzorek malý a čísla berte jako orientační, ne jako statistiku celé populace. Medián je střední hodnota: polovina lidí se dožila méně, polovina více; u malého vzorku lépe vystihuje typický věk než průměr, který táhnou krajní případy. Rozdíl mezi muži a ženami je v našem rodě výrazný, ale při pěti osobách v každé skupině jde spíš o zajímavost než o pravidlo. Počet dětí a sourozenců znamená počet známých; žijícím členům rodiny zůstávají přesné údaje skryté a do průměrů nevstupují. Rodinný údaj o věku 15–16 let je uveden zvlášť.</p>
 
   {gens.map((g) => (
     <>

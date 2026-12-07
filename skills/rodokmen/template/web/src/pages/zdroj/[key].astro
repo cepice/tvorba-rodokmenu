@@ -23,8 +23,8 @@ const r = records[Astro.params.key];
   </table></div>
   {r.img && (
     <p style="margin-top:1rem">
-      <a href={r.full ? `/zdroje/${r.key}.jpg` : `/img/${r.key}.jpg`} target="_blank" rel="noopener"><span class="hl-wrap" style="border:1px solid var(--line);border-radius:8px"><img src={`/img/${r.key}.jpg`} alt={`Výřez zápisu: ${r.title}`} />{r.boxes.map(([x0, y0, x1, y1]) => <span class="hl" style={`left:${x0 * 100}%;top:${y0 * 100}%;width:${(x1 - x0) * 100}%;height:${(y1 - y0) * 100}%`}></span>)}</span></a>
-      <br /><span class="small muted">{r.boxes.length ? 'Červeně je označené místo, ze kterého čteme. ' : ''}{r.full ? 'Kliknutím otevřete výřez v plném rozlišení.' : ''}</span>
+      <a href={`/zobrazit/${r.key}/`} target="_blank" rel="noopener"><span class="hl-wrap" style="border:1px solid var(--line);border-radius:8px"><img src={`/img/${r.key}.jpg`} alt={`Výřez zápisu: ${r.title}`} />{r.boxes.map(([x0, y0, x1, y1]) => <span class="hl" style={`left:${x0 * 100}%;top:${y0 * 100}%;width:${(x1 - x0) * 100}%;height:${(y1 - y0) * 100}%`}></span>)}</span></a>
+      <br /><span class="small muted">{r.boxes.length ? 'Červeně je označené místo, ze kterého čteme. ' : ''}{r.full ? 'Kliknutím otevřete prohlížeč s přiblížením.' : ''}</span>
     </p>
   )}
   {r.orig && (

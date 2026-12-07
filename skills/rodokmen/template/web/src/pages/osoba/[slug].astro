@@ -4,6 +4,7 @@ import PersonLink from '../../components/PersonLink.astro';
 import Record from '../../components/Record.astro';
 import Pedigree from '../../components/Pedigree.astro';
 import MobileTree from '../../components/MobileTree.astro';
+import FamilyTree from '../../components/FamilyTree.astro';
 import { people, families, lineByK, records, dateKey, href, statusClass } from '../../lib/data.js';
 
 export function getStaticPaths() {
@@ -13,6 +14,10 @@ const p = people[Astro.params.slug];
 const line = p.line ? lineByK[p.line] : null;
 const recs = [...new Set(p.records)].filter((r) => records[r]).sort((a, b) => dateKey(records[a].date) - dateKey(records[b].date));
 const path = [...p.path].reverse().filter(Boolean);
+const otherParentUnknown = p.child && (
+  (p.sex === 'F' && people[p.child]?.fatherUnknown) ||
+  (p.sex === 'M' && people[p.child]?.motherUnknown)
+);
 ---
 <Base title={p.name} description={`${p.name} ${p.years} – ${p.rel}`}>
   <div class="crumbs">
@@ -30,8 +35,14 @@ const path = [...p.path].reverse().filter(Boolean);
     <p class="note">V rodokmenu dvakrát – pedigree collapse: je předkem přes {p.children.map((c, i) => <>{i > 0 && ' i přes '}<PersonLink slug={c} /></>)}.
       Podruhé jako {p.also.map((a) => a.rel).join(', ')}.</p>
   )}
-  {p.facts.length > 0 && <ul class="facts">{p.facts.map((f) => <li>{f}</li>)}</ul>}
-  {p.note && <p class="note">{p.note}</p>}
+  <h2>Život</h2>
+  <div class="life-grid">
+    {p.life.birth.length > 0 && <div class="card"><h3>Narození</h3><p>{p.life.birth.join('; ')}</p></div>}
+    {p.life.marriage.length > 0 && <div class="card"><h3>Manželství</h3><p>{p.life.marriage.join('; ')}</p></div>}
+    {p.life.death.length > 0 && <div class="card"><h3>Úmrtí</h3><p>{p.life.death.join('; ')}</p></div>}
+  </div>
+  {p.life.other.length > 0 && <><h3>Další informace</h3><ul class="facts">{p.life.other.map((f) => <li>{f}</li>)}</ul></>}
+  {p.note && <><h2>Poznámky a nejistoty</h2><p class="note">{p.note}</p></>}
 
   <h2>Rodina</h2>
   <div class="grid2">
@@ -43,17 +54,17 @@ const path = [...p.path].reverse().filter(Boolean);
     </div>
     {p.child && (
       <div class="card">
-        <h3>{p.sex === 'M' ? 'Manželka' : 'Manžel'} a dítě v linii</h3>
-        <p>{p.spouse ? <PersonLink slug={p.spouse} /> : <span class="muted">{p.sex === 'F' && people[p.child]?.fatherUnknown ? 'otec dítěte neuveden' : 'neznámý partner'}</span>}<br />
+        <h3>{otherParentUnknown ? 'Druhý rodič a dítě v linii' : p.sex === 'M' ? 'Manželka a dítě v linii' : 'Manžel a dítě v linii'}</h3>
+        <p>{p.spouse ? <PersonLink slug={p.spouse} /> : <span class="muted">{p.sex === 'F' && people[p.child]?.fatherUnknown ? 'otec dítěte neuveden' : p.sex === 'M' && people[p.child]?.motherUnknown ? 'matka dítěte neuvedena' : 'neznámý partner'}</span>}<br />
           {p.children.length > 1 ? 'Děti' : 'Dítě'}: {p.children.map((c, i) => <>{i > 0 && ', '}<PersonLink slug={c} /></>)}</p>
-        {p.ownFamily && <p class="small"><a href={href.family(p.ownFamily)}>Jejich rodina →</a></p>}
+        {p.ownFamily && <p class="small"><a href={href.family(p.ownFamily)}>{otherParentUnknown ? 'Rodiče tohoto dítěte →' : 'Jejich rodina →'}</a></p>}
       </div>
     )}
   </div>
 
   {p.side.length > 0 && (
     <>
-      <h2>Příbuzní mimo přímou linii</h2>
+      <h2 id="prybuzni">Příbuzní mimo přímou linii</h2>
       <div class="grid2">
         {p.side.map((s) => (
           <div class="card"><h3>{s.name}</h3><p class="small">{s.text}</p>
@@ -64,7 +75,10 @@ const path = [...p.path].reverse().filter(Boolean);
     </>
   )}
 
-  <h2>Předci</h2>
+  <h2>Rodinný strom – rodina a sourozenci</h2>
+  <FamilyTree k={p.k} />
+
+  <h2>Předci – vějíř</h2>
   <div class="only-desktop"><Pedigree k={p.k} /></div>
   <div class="only-mobile"><MobileTree k={p.k} /></div>
 

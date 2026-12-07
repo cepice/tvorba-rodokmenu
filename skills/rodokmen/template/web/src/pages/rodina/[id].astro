@@ -12,11 +12,14 @@ const father = f.father ? people[f.father] : null;
 const mother = f.mother ? people[f.mother] : null;
 const children = f.children.map((s) => people[s]);
 const line = f.line ? lineByK[f.line] : null;
-const title = [father?.name ?? (f.fatherUnknown ? 'otec neuveden' : 'neznámý otec'), mother?.name ?? 'neznámá matka'].join(' a ');
+const title = f.fatherUnknown
+  ? `Rodiče dítěte: matka ${mother?.name ?? 'neznámá'}, otec neuveden`
+  : [father?.name ?? 'neznámý otec', mother?.name ?? 'neznámá matka'].join(' a ');
 ---
 <Base title={`Rodina: ${title}`}>
   <p class="crumbs">Rodina{line && <> · <a href={href.line(line.slug)}>rod {line.name}</a></>}</p>
   <h1>{title}</h1>
+  {f.fatherUnknown && <p class="note">Otec není v zápise uveden; jde o nemanželské dítě. Samotné zařazení otce do stromu neznamená manželství s matkou.</p>}
 
   <div class="grid2">
     {[father, mother].map((p, i) => (

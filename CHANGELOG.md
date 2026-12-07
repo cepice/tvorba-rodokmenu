@@ -6,6 +6,25 @@ dá v repozitáři **Watch → Custom → Releases**.
 
 Projekt založený starší verzí skillu sám nabídne aktualizovat (pozná to podle souboru `VERZE`).
 
+## 1.2.0 – 8. 12. 2026
+
+Přenesení zkušeností z dlouhého reálného projektu.
+
+**Nové**
+- `reference/zaloha.md` – záloha textových dat i surových skenů, dávkování, kvóty, rotace, denní úloha a obnova.
+- `tools/zaloha_skeny.py` – vnořený rep v `pracovni/`, dávkové pushování, upozornění na rotaci; adresa repa z `RODOKMEN_SKENY_REMOTE`.
+- `tools/trid_skeny.py` – třídí jen NOVÉ soubory; citované staré cesty zůstávají.
+- `reference/navrhy.md` – režim návrhů pro druhého AI agenta, šablona AGENTS.md a formát jednoho návrhu se stavem a jistotou.
+- `lifespan_stats()` v `export_web.py` – medián dožití, rozpis muži/ženy, nejdelší a nejkratší život.
+- Karty statistik dožití na úvodu a v přehledu předků (s ochranou proti prázdným datům).
+- Sekce Život / Narození / Manželství / Úmrtí, poznámky a nejistoty a rodinný strom na kartě osoby.
+- Vysvětlení u neznámého rodiče a u nemanželského dítěte.
+- Proklik ze stránky zdroje do prohlížeče zápisů.
+- `reference/matriky.md`: čtení z prohlížeče v plném rozlišení (nativní jp2, inkoustový profil) a „Kdy je čtení důkaz a kdy ne“.
+
+**Poznámky**
+- Nová pravidla vycházejí z praktických zkušeností; konkrétní rodinná data zůstávají mimo tento repozitář.
+
 ## 1.1.0 – 1. 12. 2026
 
 Přidán startovací průvodce pro začátečníky.
