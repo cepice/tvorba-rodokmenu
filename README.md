@@ -4,6 +4,8 @@
 
 Skill vede člověka od rodinných vzpomínek a dokumentů přes digitalizované matriky až po ověřený rodokmen a soukromý rodinný web. Obsahuje vějíř předků, rodinný strom „motýlek“, mapu, příběhy rodu, výřezy zápisů, přepisy a překlady.
 
+> **Neoficiální rozšíření** – tento projekt není spojený s autorem původního skillu `sarsonj/rodokmen-skill` ani jím není spravovaný. Původní projekt najdete na [github.com/sarsonj/rodokmen-skill](https://github.com/sarsonj/rodokmen-skill).
+
 **Aktuální verze: 1.3.0 (vydána 15. 12. 2026).**
 
 ## Rychlý start pro začátečníky
