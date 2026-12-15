@@ -6,6 +6,21 @@ dá v repozitáři **Watch → Custom → Releases**.
 
 Projekt založený starší verzí skillu sám nabídne aktualizovat (pozná to podle souboru `VERZE`).
 
+## 1.3.0 – 15. 12. 2026
+
+Synchronizace s původním repem (v0.12.3) a nástroj na další aktualizace.
+
+**Nové**
+- `scripts/sync_upstream.py` – třícestné sloučení změn z upstreamu s našimi úpravami; konflikty ukládá do `.upstream/konflikty/<tag>/`, po sloučení zkontroluje Python a JSON šablony a volitelně změny uloží (`--commit`) a nahraje (`--push`).
+- `SYNC-Upstream.bat` – dvojklikem provede synchronizaci, uložení a nahrání.
+- `docs/upstream.md` – postup, řešení konfliktů a možnost automatické úlohy.
+- `.upstream-base` – uložený základ pro třícestné porovnání.
+
+**Převzato z upstreamu 0.12.3**
+- Apache hosting (`apache.sablona.htaccess`, `scripts/apache.mjs`, test).
+- Úřední (gruntovní) knihy v `portafontium.py` a jejich test.
+- Aktualizované nástroje, šablona a návody. Konflikt v `export_web.py` byl ručně sloučen.
+
 ## 1.2.0 – 8. 12. 2026
 
 Přenesení zkušeností z dlouhého reálného projektu.

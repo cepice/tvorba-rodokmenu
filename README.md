@@ -4,7 +4,7 @@
 
 Skill vede člověka od rodinných vzpomínek a dokumentů přes digitalizované matriky až po ověřený rodokmen a soukromý rodinný web. Obsahuje vějíř předků, rodinný strom „motýlek“, mapu, příběhy rodu, výřezy zápisů, přepisy a překlady.
 
-**Aktuální verze: 1.2.0 (vydána 8. 12. 2026).**
+**Aktuální verze: 1.3.0 (vydána 15. 12. 2026).**
 
 ## Rychlý start pro začátečníky
 
@@ -17,8 +17,10 @@ Podrobný postup je v [`starter/NAVOD.md`](starter/NAVOD.md). Co lze nahrát: fo
 Projekt vychází z open-source skillu **Rodokmen** od Jindřicha Šaršona:
 
 - https://github.com/sarsonj/rodokmen-skill
-- verze 0.11.1
+- základ v0.11.1, průběžně synchronizováno s upstreamem (naposledy v0.12.3)
 - licence MIT
+
+Synchronizaci s původním repem řeší [`scripts/sync_upstream.py`](scripts/sync_upstream.py) – postup v [`docs/upstream.md`](docs/upstream.md).
 
 Tento repozitář je nezávislé rozšíření. Původní autora a licenci zachováváme. Repozitář neobsahuje žádná skutečná rodinná data.
 

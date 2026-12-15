@@ -1,5 +1,7 @@
 # Správa repozitáře rodokmen-skill
 
+Aktualizace z původního repa: `python -I -X utf8 scripts/sync_upstream.py --zkus`, pak bez `--zkus` a se `--commit` – viz `docs/upstream.md`.
+
 Vydání nové verze: zvedni číslo ve třech místech najednou – `.claude-plugin/plugin.json` (`version`),
 `skills/rodokmen/VERZE` (podle něj Claude u uživatele pozná, že má aktualizovat projekt) a README na dvou místech – nahoře „Aktuální verze: X.Y.Z (vydána D. M. RRRR)“ a v požadavcích
 „Stav k D. M. RRRR (verze X.Y.Z)“, vždy s číslem verze i datem vydání.
