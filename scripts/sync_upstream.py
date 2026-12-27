@@ -43,16 +43,38 @@ def git(*args, check=True, vstup=None):
     return r.stdout
 
 
+TAG_REF = "refs/upstream-tags"   # tagy upstreamu v našem repu (nepletou se s našimi v1.x)
+TAGY_UPSTREAM = []
+
+
 def priprav_remote():
     if subprocess.run(["git", "-C", str(ROOT), "remote", "get-url", REMOTE],
                       capture_output=True).returncode != 0:
         git("remote", "add", REMOTE, UPSTREAM)
         print(f"Přidán remote {REMOTE}: {UPSTREAM}")
     print("Stahuji seznam tagů upstreamu…")
-    git("fetch", "--tags", "--force", REMOTE)
-    if subprocess.run(["git", "-C", str(ROOT), "tag", "--list", "v*"],
-                      capture_output=True).returncode != 0:
+    # Jen skutečné tagy z upstream repa – ne naše vlastní v1.x, které mají stejný základ jména.
+    out = git("ls-remote", "--tags", REMOTE).decode("utf-8", "replace")
+    tagy = set()
+    for line in out.splitlines():
+        if "\trefs/tags/" not in line:
+            continue
+        ref = line.split("\t", 1)[1]
+        if ref.endswith("^{}"):
+            continue
+        nazev = ref[len("refs/tags/"):]
+        if nazev.startswith("v"):
+            tagy.add(nazev)
+    if not tagy:
         raise SystemExit("CHYBA: upstream nemá žádné tagy.")
+    global TAGY_UPSTREAM
+    TAGY_UPSTREAM = sorted(tagy, key=verze)
+
+
+def nacti_tagy(tagy):
+    """Stáhne vybrané tagy upstreamu pod vlastní jmenný prostor refs/upstream-tags/."""
+    refs = [f"+refs/tags/{t}:{TAG_REF}/{t}" for t in tagy]
+    git("fetch", "--force", REMOTE, *refs)
 
 
 def verze(tag):
@@ -64,25 +86,24 @@ def verze(tag):
 
 
 def nejnovejsi_tag():
-    tagy = git("tag", "--list", "v*").decode().split()
-    return max(tagy, key=verze) if tagy else None
+    return TAGY_UPSTREAM[-1] if TAGY_UPSTREAM else None
 
 
 def existuje(tag):
-    return subprocess.run(["git", "-C", str(ROOT), "cat-file", "-e", f"{tag}^{{commit}}"],
-                          capture_output=True).returncode == 0
+    return tag in TAGY_UPSTREAM
 
 
 def soubory(tag, scope):
-    out = git("ls-tree", "-r", "--name-only", tag, "--", scope)
+    out = git("ls-tree", "-r", "--name-only", f"{TAG_REF}/{tag}", "--", scope)
     return {p for p in out.decode("utf-8", "replace").splitlines() if p}
 
 
 def obsah(tag, path):
-    r = subprocess.run(["git", "-C", str(ROOT), "cat-file", "-e", f"{tag}:{path}"], capture_output=True)
+    ref = f"{TAG_REF}/{tag}"
+    r = subprocess.run(["git", "-C", str(ROOT), "cat-file", "-e", f"{ref}:{path}"], capture_output=True)
     if r.returncode != 0:
         return None
-    return git("show", f"{tag}:{path}")
+    return git("show", f"{ref}:{path}")
 
 
 def lf(data):
@@ -160,6 +181,7 @@ def main():
     for tag in (zaklad, cil):
         if not existuje(tag):
             raise SystemExit(f"CHYBA: tag {tag} v upstreamu neexistuje.")
+    nacti_tagy([zaklad, cil])
 
     if vyreseno:
         BASE_FILE.write_text(cil + "\n", encoding="utf-8")

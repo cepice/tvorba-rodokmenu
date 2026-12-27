@@ -88,3 +88,5 @@ projít testy a postavit ukázkový web.
    ```
 
 Automatika (Plánovač úloh) běží jen na tomto počítači; skripty v repu jsou obecné a přenosné.
+
+Tagy upstreamu se ukládají do vlastního prostoru `refs/upstream-tags/` – naše vydání (v1.x) se s nimi nepletou.
