@@ -231,7 +231,7 @@ def main():
             print("  " + f)
         print("\nVyřešte ručně (porovnejte .upstream/konflikty/… se souborem), pak spusťte:")
         print(f"  python -I -X utf8 scripts/sync_upstream.py --vyreseno --cil {cil}")
-        return  # unsaved base: next run repeats the same merge
+        sys.exit(1)   # nerozřešeno: základ se neposune, další běh zopakuje stejné sloučení
 
     if zkus:
         print(f"\nZkouška hotová, nic se nezapsalo do .upstream-base (bylo by: {cil}).")

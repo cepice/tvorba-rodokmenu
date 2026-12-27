@@ -6,6 +6,24 @@ dá v repozitáři **Watch → Custom → Releases**.
 
 Projekt založený starší verzí skillu sám nabídne aktualizovat (pozná to podle souboru `VERZE`).
 
+## 1.4.0 – 28. 12. 2026
+
+Synchronizace s upstreamem v0.13.1 a pravidelná aktualizace.
+
+**Nové**
+- Automatická týdenní synchronizace s upstreamem (`scripts/sync_and_install.cmd`, `scripts/sync_hidden.vbs`) a nasazení do nainstalované složky OpenCode (`scripts/install_skill.py`).
+- `sync_upstream.py` vrací po konfliktu nenulový kód, takže automatická úloha pozná neúspěch.
+
+**Převzato z upstreamu 0.13.1**
+- Codex podpora (instalace a aktualizace pluginu).
+- Sdílená paměť far a knih (`.rodokmen_sdilene`), archivy a databáze: zayt.org, sčítání lidu, oběti 2. světové války, Encyklopedie dějin města Brna.
+- Opravy exportu: roky `* 1826`, `1889 – před 1936`; mapa jen obce, kde osoba žila; rychlejší export rámečků (evidence `.ramecky_zdroju.json`).
+- Nové nástroje (`fary.py`, `knihy.py`, `obeti.py`, `arolsen.py`, `mauthausen.py`, `brno_encyklopedie.py`, `zayt.py`, `cintoriny.py`, `ahmp_odkaz.py`, `sdilena_slozka.py`, `souhlas.py`), návod `reference/scitani.md` a šablona `AGENTS.md`.
+- Opravené balíčky: `astro ^7.4.7` + `overrides` `vite ~8.3.7` (RCE), `css-what 8.1.0`, `semver 7.8.6`.
+
+**Opraveno**
+- Hlídač nové verze porovnává upstream se skutečným základem a nainstalovanou verzí a upozorňuje opakovaně, dokud se neaktualizuje.
+
 ## 1.3.0 – 15. 12. 2026
 
 Synchronizace s původním repem (v0.12.3) a nástroj na další aktualizace.

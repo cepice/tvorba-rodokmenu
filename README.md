@@ -6,7 +6,7 @@ Skill vede člověka od rodinných vzpomínek a dokumentů přes digitalizované
 
 > **Neoficiální rozšíření** – tento projekt není spojený s autorem původního skillu `sarsonj/rodokmen-skill` ani jím není spravovaný. Původní projekt najdete na [github.com/sarsonj/rodokmen-skill](https://github.com/sarsonj/rodokmen-skill).
 
-**Aktuální verze: 1.3.0 (vydána 15. 12. 2026).**
+**Aktuální verze: 1.4.0 (vydána 28. 12. 2026).**
 
 ## Rychlý start pro začátečníky
 
@@ -19,7 +19,7 @@ Podrobný postup je v [`starter/NAVOD.md`](starter/NAVOD.md). Co lze nahrát: fo
 Projekt vychází z open-source skillu **Rodokmen** od Jindřicha Šaršona:
 
 - https://github.com/sarsonj/rodokmen-skill
-- základ v0.11.1, průběžně synchronizováno s upstreamem (naposledy v0.12.3)
+- základ v0.11.1, průběžně synchronizováno s upstreamem (naposledy v0.13.1)
 - licence MIT
 
 Synchronizaci s původním repem řeší [`scripts/sync_upstream.py`](scripts/sync_upstream.py) – postup v [`docs/upstream.md`](docs/upstream.md).

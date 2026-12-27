@@ -63,3 +63,28 @@ projít testy a postavit ukázkový web.
 - Nikdy nesynchronizujte do veřejného repa, pokud projekt obsahuje rodinná data.
 - Konflikt se nikdy automaticky nepřepíše.
 - Před `--commit` se kontroluje syntaxe Pythonu a platnost JSON šablony.
+
+## Automatická aktualizace (Windows)
+
+1. **Týdenní synchronizace** – úloha Plánovače úloh „Rodokmen sync upstream“ jednou týdně spustí
+   `scripts/sync_hidden.vbs` → `scripts/sync_and_install.cmd`:
+   - stáhne nový upstream,
+   - třícestně sloučí změny s našimi,
+   - uloží a pushne na origin,
+   - zkopíruje výsledný skill do nainstalované složky OpenCode (`scripts/install_skill.py`).
+   Log: `%LOCALAPPDATA%\RodokmenSync\sync.log`.
+   Při konfliktu skript skončí s chybou, nechá náš soubor a novou verzi uloží do `.upstream/konflikty/<tag>/`;
+   vyřešte ručně a potvrďte `--vyreseno --cil <tag>`.
+
+2. **Denní hlídač** – úloha „Rodokmen hlidac skillu“ kontroluje upstream proti uloženému základu
+   a nainstalované verzi. Dokud se neshodují, každý den zapíše upozornění do
+   `%USERPROFILE%\.local\share\opencode\files\docs\skill-update-available.txt`.
+   (Starší verze hlídala jen „jednou viděno“ a po prvním upozornění mlčela.)
+
+3. **Ruční instalace nebo jiná složka:**
+   ```powershell
+   python -I -X utf8 scripts/install_skill.py
+   python -I -X utf8 scripts/install_skill.py "D:\jinam\rodokmen"
+   ```
+
+Automatika (Plánovač úloh) běží jen na tomto počítači; skripty v repu jsou obecné a přenosné.
