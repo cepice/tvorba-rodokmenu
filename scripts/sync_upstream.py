@@ -149,6 +149,8 @@ def main():
     zaklad = sys.argv[sys.argv.index("--zaklad") + 1] if "--zaklad" in sys.argv else None
     cil = sys.argv[sys.argv.index("--cil") + 1] if "--cil" in sys.argv else None
 
+    if commit and not zkus and git("diff", "--cached", "--name-only", "-z"):
+        raise SystemExit("CHYBA: Před --commit nejprve vyřešte připravené změny v indexu.")
     priprav_remote()
     cil = cil or nejnovejsi_tag()
     if zaklad is None:
@@ -238,7 +240,13 @@ def main():
     BASE_FILE.write_text(cil + "\n", encoding="utf-8")
     print(f"\nZáklad uložen: {cil}.")
     if commit:
-        git("add", "-A")
+        paths = [BASE_FILE.name]
+        for key in ("prevzato", "novy", "smazano", "slouceno"):
+            paths.extend(vysl[key])
+        # Do not stage unrelated files or interpret filenames as git patterns.
+        spec = b"".join(p.encode("utf-8") + b"\0" for p in paths)
+        git("--literal-pathspecs", "add", "-A", "--pathspec-from-file=-",
+            "--pathspec-file-nul", vstup=spec)
         if push:
             git("commit", "-m", f"Synchronizace s upstreamem {cil}")
             git("push", "origin", "main")
