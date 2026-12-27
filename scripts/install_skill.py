@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Zkopíruje aktuální skill z tohot repa do nainstalované složky OpenCode.
+r"""Zkopíruje aktuální skill z tohot repa do nainstalované složky OpenCode.
 
 Zdroj: skills/rodokmen/ v tomto repu.
 Cíl:   %USERPROFILE%\.config\opencode\skills\rodokmen (Windows)
@@ -23,7 +23,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "skills" / "rodokmen"
 DOMOV = Path.home()
 VYCHOZI = DOMOV / ".config" / "opencode" / "skills" / "rodokmen"
-SKIP = {"__pycache__"}
+SKIP = {"__pycache__", "node_modules"}
 
 
 def soubory(root):
@@ -58,6 +58,11 @@ def main():
             if rel not in src_files:
                 (dst / rel).unlink()
                 smazano += 1
+        # nepatří do instalace ani když je zdroj má lokálně (npm install)
+        for skip_dir in SKIP:
+            for p in dst.rglob(skip_dir):
+                if p.is_dir():
+                    shutil.rmtree(p, ignore_errors=True)
         # uklid prázdných složek
         for base, dirs, files in os.walk(dst, topdown=False):
             p = Path(base)
